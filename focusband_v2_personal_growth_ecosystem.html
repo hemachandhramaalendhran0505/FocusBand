@@ -1,0 +1,520 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:transparent}
+.phone{background:#0D1B2A;border-radius:28px;border:2.5px solid #1e2d3d;width:100%;max-width:370px;margin:0 auto;min-height:700px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.sbar{background:#0D1B2A;padding:8px 18px 4px;display:flex;justify-content:space-between;font-size:11px;color:#64748B}
+.scr{display:none;flex:1;flex-direction:column;overflow-y:auto;background:#0D1B2A;min-height:600px}
+.scr.on{display:flex}
+.hdr{padding:14px 18px 8px;display:flex;align-items:center;justify-content:space-between}
+.btn{background:#7C3AED;color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:500;cursor:pointer;width:100%;margin-top:8px}
+.btn:active{opacity:.85}
+.btn-out{background:transparent;color:#C084FC;border:1.5px solid #7C3AED;border-radius:10px;padding:11px 18px;font-size:13px;cursor:pointer;width:100%;margin-top:8px}
+.btn-sm{background:#2D1B69;color:#C084FC;border:none;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer}
+.card{background:#1B2A3D;border-radius:14px;padding:14px;margin-bottom:10px}
+.chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.chip-p{background:#2D1B69;color:#C084FC}
+.chip-g{background:#064E3B;color:#10B981}
+.chip-r{background:#7F1D1D;color:#FCA5A5}
+.chip-a{background:#451A03;color:#FCD34D}
+.chip-t{background:#0C4A6E;color:#38BDF8}
+.nav{background:#1B2A3D;padding:10px 6px 14px;display:flex;justify-content:space-around;border-top:1px solid #1e2d3d}
+.ni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:#64748B;font-size:10px;padding:3px 6px;border-radius:8px}
+.ni.on{color:#9333EA}
+.ni i{font-size:20px}
+.seg{display:flex;background:#1B2A3D;border-radius:10px;padding:3px;margin:0 16px 12px}
+.so{flex:1;padding:7px;text-align:center;font-size:12px;border-radius:7px;cursor:pointer;color:#64748B;transition:all .2s}
+.so.on{background:#7C3AED;color:#fff}
+.cat-btn{background:#1B2A3D;border:1.5px solid #2a3a4a;border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:border-color .2s}
+.cat-btn:hover,.cat-btn.sel{border-color:#7C3AED;background:#1a1535}
+.q-opt{background:#1B2A3D;border:1.5px solid #2a3a4a;border-radius:10px;padding:11px 14px;margin-bottom:8px;cursor:pointer;font-size:13px;color:#E2E8F0;transition:all .2s}
+.q-opt.sel{border-color:#7C3AED;background:#2D1B69;color:#C084FC}
+.opp-card{background:#1B2A3D;border-radius:12px;padding:12px;margin-bottom:8px;border-left:3px solid #7C3AED}
+.bar-wrap{background:#1e2d3d;border-radius:6px;height:7px;overflow:hidden;margin-top:5px}
+.bar-fill{height:100%;border-radius:6px;transition:width .8s}
+.step-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px}
+.step-line{width:2px;background:#2a3a4a;flex:1;min-height:20px;margin:0 auto}
+.prog-ring{transform:rotate(-90deg);transform-origin:center}
+</style>
+
+<div class="phone">
+  <div class="sbar"><span>9:41</span><span style="color:#9333EA;font-weight:500">FocusBand</span><span>100%</span></div>
+
+  <!-- ── SPLASH ── -->
+  <div class="scr on" id="s-splash" style="align-items:center;justify-content:center;padding:28px">
+    <div style="text-align:center;margin-bottom:36px">
+      <div style="width:76px;height:76px;background:#2D1B69;border-radius:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+        <i class="ti ti-eye" style="font-size:38px;color:#9333EA"></i>
+      </div>
+      <div style="font-size:26px;font-weight:500;color:#fff">FocusBand</div>
+      <div style="font-size:11px;color:#9333EA;letter-spacing:3px;margin:3px 0">VIZHIKALAM</div>
+      <div style="font-size:12px;color:#FCD34D;margin-top:6px;font-style:italic">"Transform Time Into Achievement"</div>
+      <div style="font-size:10px;color:#64748B;margin-top:8px">A Project by HEAK Ventures</div>
+      <div style="font-size:10px;color:#64748B">Founder: Hemachandhra Maalendhran M</div>
+      <div style="font-size:10px;color:#64748B">Co-Founder: Akshaya M</div>
+    </div>
+    <div style="width:100%">
+      <div style="font-size:13px;color:#94A3B8;text-align:center;margin-bottom:14px">Select your role to begin</div>
+      <button class="btn" onclick="go('s-onboard')"><i class="ti ti-user-plus" style="font-size:15px;vertical-align:-2px;margin-right:6px"></i>New User — Get Started</button>
+      <button class="btn-out" onclick="go('s-dash')"><i class="ti ti-login" style="font-size:15px;vertical-align:-2px;margin-right:6px"></i>Continue My Journey</button>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:18px">
+        <button class="btn-sm">EN</button>
+        <button class="btn-sm" style="font-family:sans-serif">தமிழ்</button>
+        <button class="btn-sm" style="font-family:sans-serif">हिंदी</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ONBOARDING: CATEGORY SELECT ── -->
+  <div class="scr" id="s-onboard" style="flex-direction:column">
+    <div class="hdr">
+      <div>
+        <div style="font-size:11px;color:#64748B">Step 1 of 3</div>
+        <div style="font-size:16px;font-weight:500;color:#fff">Who are you?</div>
+      </div>
+      <div style="width:80px;background:#1e2d3d;border-radius:4px;height:5px;overflow:hidden"><div style="background:#7C3AED;height:100%;width:33%"></div></div>
+    </div>
+    <div style="padding:0 16px;flex:1;overflow-y:auto">
+      <div style="font-size:12px;color:#94A3B8;margin-bottom:12px">Choose the category that best describes you</div>
+      <div id="cat-list"></div>
+      <button class="btn" style="margin-top:8px" onclick="go('s-assess')">Continue <i class="ti ti-arrow-right" style="font-size:14px;vertical-align:-2px"></i></button>
+    </div>
+  </div>
+
+  <!-- ── ONBOARDING: ASSESSMENT ── -->
+  <div class="scr" id="s-assess" style="flex-direction:column">
+    <div class="hdr">
+      <button onclick="go('s-onboard')" style="background:#1B2A3D;border:none;border-radius:8px;padding:7px;cursor:pointer"><i class="ti ti-arrow-left" style="font-size:17px;color:#fff"></i></button>
+      <div style="text-align:center">
+        <div style="font-size:11px;color:#64748B">Step 2 of 3 — Assessment</div>
+        <div style="font-size:13px;font-weight:500;color:#fff">Discover Your Profile</div>
+      </div>
+      <div style="width:80px;background:#1e2d3d;border-radius:4px;height:5px;overflow:hidden"><div style="background:#7C3AED;height:100%;width:66%"></div></div>
+    </div>
+    <div style="padding:0 16px;flex:1;overflow-y:auto" id="assess-body"></div>
+  </div>
+
+  <!-- ── DASHBOARD ── -->
+  <div class="scr" id="s-dash" style="flex-direction:column">
+    <div class="hdr">
+      <div>
+        <div style="font-size:11px;color:#64748B">Good morning, Arjun</div>
+        <div style="font-size:16px;font-weight:500;color:#fff">Your Growth Dashboard</div>
+      </div>
+      <button onclick="go('s-splash')" style="background:#1B2A3D;border:none;border-radius:8px;padding:7px;cursor:pointer"><i class="ti ti-logout" style="font-size:17px;color:#64748B"></i></button>
+    </div>
+    <div style="font-size:10px;color:#FCD34D;text-align:center;margin-bottom:10px;font-style:italic">"Transform Time Into Achievement" — FocusBand by HEAK Ventures</div>
+
+    <div style="padding:0 14px;flex:1;overflow-y:auto">
+
+      <!-- Score ring + chips -->
+      <div class="card" style="display:flex;align-items:center;gap:14px">
+        <div style="position:relative;width:80px;height:80px;flex-shrink:0">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#1e2d3d" stroke-width="8"/>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#7C3AED" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="50" stroke-linecap="round" class="prog-ring"/>
+          </svg>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+            <div style="font-size:18px;font-weight:500;color:#fff">78</div>
+            <div style="font-size:9px;color:#64748B">Growth</div>
+          </div>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:13px;color:#fff;font-weight:500">Arjun — Higher Secondary</div>
+          <div style="font-size:11px;color:#64748B;margin-bottom:8px">Science & Technology track</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            <span class="chip chip-p">Focus: 82</span>
+            <span class="chip chip-g">Skill: 74</span>
+            <span class="chip chip-a">Health: 68</span>
+            <span class="chip chip-t">Discipline: 79</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nav tabs -->
+      <div class="seg" id="dash-tabs">
+        <div class="so on" onclick="showTab('overview')">Overview</div>
+        <div class="so" onclick="showTab('radar')">Radar</div>
+        <div class="so" onclick="showTab('opps')">Opportunities</div>
+        <div class="so" onclick="showTab('eye')">Eye Care</div>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <div id="tab-overview">
+        <div style="font-size:12px;color:#94A3B8;margin-bottom:8px;font-weight:500">Today's Focus Tasks</div>
+        <div id="task-list-dash"></div>
+        <div style="font-size:12px;color:#94A3B8;margin:12px 0 8px;font-weight:500">Growth Scores</div>
+        <div id="scores-list"></div>
+        <button class="btn" style="margin-bottom:8px" onclick="go('s-journey')">
+          <i class="ti ti-map" style="font-size:14px;vertical-align:-2px;margin-right:6px"></i>View Growth Journey
+        </button>
+        <button class="btn-out" onclick="go('s-celebrate')">Mark Task Complete</button>
+      </div>
+
+      <!-- RADAR TAB -->
+      <div id="tab-radar" style="display:none">
+        <div style="font-size:12px;color:#94A3B8;margin-bottom:10px">Capability Radar — tap to explore</div>
+        <div class="card" style="display:flex;justify-content:center">
+          <svg width="240" height="240" viewBox="0 0 240 240">
+            <defs>
+              <polygon id="hex" points="120,20 210,65 210,155 120,200 30,155 30,65" fill="none" stroke="#2a3a4a" stroke-width="1"/>
+            </defs>
+            <!-- Grid rings -->
+            <g opacity="0.4">
+              <polygon points="120,110 137,101 137,83 120,74 103,83 103,101" fill="none" stroke="#2a3a4a" stroke-width="1"/>
+              <polygon points="120,84 149,68 149,36 120,20 91,36 91,68" fill="none" stroke="#2a3a4a" stroke-width="1"/>
+              <polygon points="120,57 161,35 161,-11 120,-33 79,-11 79,35" fill="none" stroke="#2a3a4a" stroke-width="0.8" opacity="0.3"/>
+            </g>
+            <!-- Radar shape: Science 85, Tech 80, Arts 60, Sports 70, Leadership 75, Comms 72 -->
+            <polygon points="120,35 185,78 181,158 120,188 59,158 55,78" fill="#7C3AED" fill-opacity="0.25" stroke="#9333EA" stroke-width="2"/>
+            <!-- Labels -->
+            <text x="120" y="14" text-anchor="middle" font-size="11" fill="#C084FC">Science 85</text>
+            <text x="210" y="72" text-anchor="start" font-size="11" fill="#C084FC">Tech 80</text>
+            <text x="210" y="165" text-anchor="start" font-size="11" fill="#C084FC">Arts 60</text>
+            <text x="120" y="205" text-anchor="middle" font-size="11" fill="#C084FC">Sports 70</text>
+            <text x="28" y="165" text-anchor="end" font-size="11" fill="#C084FC">Lead 75</text>
+            <text x="28" y="72" text-anchor="end" font-size="11" fill="#C084FC">Comm 72</text>
+            <!-- Dots -->
+            <circle cx="120" cy="35" r="4" fill="#9333EA"/>
+            <circle cx="185" cy="78" r="4" fill="#9333EA"/>
+            <circle cx="181" cy="158" r="4" fill="#9333EA"/>
+            <circle cx="120" cy="188" r="4" fill="#9333EA"/>
+            <circle cx="59" cy="158" r="4" fill="#9333EA"/>
+            <circle cx="55" cy="78" r="4" fill="#9333EA"/>
+          </svg>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="card" style="padding:10px">
+            <div style="font-size:11px;color:#64748B">Strongest Area</div>
+            <div style="font-size:14px;color:#10B981;font-weight:500">Science</div>
+            <div style="font-size:11px;color:#94A3B8">Score: 85/100</div>
+          </div>
+          <div class="card" style="padding:10px">
+            <div style="font-size:11px;color:#64748B">Needs Work</div>
+            <div style="font-size:14px;color:#F59E0B;font-weight:500">Arts</div>
+            <div style="font-size:11px;color:#94A3B8">Score: 60/100</div>
+          </div>
+        </div>
+        <button class="btn-sm" style="width:100%;margin-top:4px;padding:10px" onclick="sendPrompt('What activities can help me improve my Arts score in FocusBand?')">Get AI Suggestions ↗</button>
+      </div>
+
+      <!-- OPPORTUNITIES TAB -->
+      <div id="tab-opps" style="display:none">
+        <div style="font-size:12px;color:#94A3B8;margin-bottom:10px">Recommended for you — based on your profile</div>
+        <div id="opp-list"></div>
+        <button class="btn-sm" style="width:100%;padding:10px" onclick="sendPrompt('Find more hackathons and olympiads for a Higher Secondary Science student in 2025')">Find More Opportunities ↗</button>
+      </div>
+
+      <!-- EYE WELLNESS TAB -->
+      <div id="tab-eye" style="display:none">
+        <div style="font-size:12px;color:#94A3B8;margin-bottom:10px">Eye Wellness Module</div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div>
+              <div style="font-size:13px;color:#fff;font-weight:500">Eye Wellness Score</div>
+              <div style="font-size:11px;color:#64748B">Updated today</div>
+            </div>
+            <div style="font-size:28px;font-weight:500;color:#10B981">74<span style="font-size:13px;color:#64748B">/100</span></div>
+          </div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:74%;background:#10B981"></div></div>
+        </div>
+        <div style="font-size:12px;color:#94A3B8;margin-bottom:8px;font-weight:500">Eye Exercises — 20-20-20 Rule</div>
+        <div class="card">
+          <div style="font-size:13px;color:#fff;margin-bottom:8px">Every 20 minutes:</div>
+          <div style="font-size:12px;color:#94A3B8;margin-bottom:4px">Look at something 20 feet away</div>
+          <div style="font-size:12px;color:#94A3B8;margin-bottom:12px">For 20 seconds</div>
+          <button class="btn" style="margin:0" id="eye-timer-btn" onclick="startEyeTimer()">Start Eye Break Timer</button>
+          <div id="eye-countdown" style="font-size:24px;font-weight:500;color:#10B981;text-align:center;margin-top:10px;display:none">20</div>
+        </div>
+        <div style="font-size:12px;color:#94A3B8;margin-bottom:8px;font-weight:500">Screen Break Tracking</div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span style="font-size:13px;color:#fff">Breaks taken today</span>
+            <span style="font-size:16px;font-weight:500;color:#9333EA">4 / 8</span>
+          </div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:50%;background:#7C3AED"></div></div>
+          <div style="font-size:11px;color:#64748B;margin-top:6px">Next break recommended in 18 min</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nav">
+      <div class="ni on"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></div>
+      <div class="ni" onclick="go('s-journey')"><i class="ti ti-map-2"></i><span>Journey</span></div>
+      <div class="ni" onclick="go('s-parent')"><i class="ti ti-shield"></i><span>Parent</span></div>
+    </div>
+  </div>
+
+  <!-- ── GROWTH JOURNEY ── -->
+  <div class="scr" id="s-journey" style="flex-direction:column">
+    <div class="hdr">
+      <button onclick="go('s-dash')" style="background:#1B2A3D;border:none;border-radius:8px;padding:7px;cursor:pointer"><i class="ti ti-arrow-left" style="font-size:17px;color:#fff"></i></button>
+      <div style="font-size:15px;font-weight:500;color:#fff">Growth Journey</div>
+      <div></div>
+    </div>
+    <div style="padding:0 16px;flex:1;overflow-y:auto">
+      <div style="font-size:11px;color:#FCD34D;text-align:center;margin-bottom:14px;font-style:italic">"Transform Time Into Achievement"</div>
+      <div id="journey-steps"></div>
+    </div>
+  </div>
+
+  <!-- ── CELEBRATE ── -->
+  <div class="scr" id="s-celebrate" style="flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center">
+    <div style="font-size:56px;margin-bottom:16px">🎉</div>
+    <div style="font-size:22px;font-weight:500;color:#fff;margin-bottom:6px">Task Completed!</div>
+    <div style="font-size:15px;color:#10B981;margin-bottom:4px">You earned 20 more minutes!</div>
+    <div style="font-size:12px;color:#64748B;margin-bottom:28px">"Transform Time Into Achievement" — FocusBand</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:24px">
+      <div class="card" style="text-align:center;padding:14px">
+        <i class="ti ti-star" style="font-size:24px;color:#FCD34D"></i>
+        <div style="font-size:18px;font-weight:500;color:#fff;margin-top:6px">+3</div>
+        <div style="font-size:11px;color:#64748B">Stars earned</div>
+      </div>
+      <div class="card" style="text-align:center;padding:14px">
+        <i class="ti ti-clock" style="font-size:24px;color:#10B981"></i>
+        <div style="font-size:18px;font-weight:500;color:#fff;margin-top:6px">+20</div>
+        <div style="font-size:11px;color:#64748B">Mins unlocked</div>
+      </div>
+    </div>
+    <button class="btn" onclick="go('s-dash')">Back to Dashboard</button>
+    <div style="font-size:10px;color:#64748B;margin-top:14px">FocusBand — A Project by HEAK Ventures</div>
+  </div>
+
+  <!-- ── PARENT PANEL ── -->
+  <div class="scr" id="s-parent" style="flex-direction:column">
+    <div class="hdr">
+      <button onclick="go('s-dash')" style="background:#1B2A3D;border:none;border-radius:8px;padding:7px;cursor:pointer"><i class="ti ti-arrow-left" style="font-size:17px;color:#fff"></i></button>
+      <div style="font-size:15px;font-weight:500;color:#fff">Parent Control Panel</div>
+      <div></div>
+    </div>
+    <div style="padding:0 16px;flex:1;overflow-y:auto">
+      <div class="card">
+        <div style="font-size:13px;color:#94A3B8;margin-bottom:10px">Daily Screen Limit</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span style="font-size:12px;color:#94A3B8">Weekday</span>
+          <span style="font-size:12px;color:#9333EA;font-weight:500" id="wdv">3 hours</span>
+        </div>
+        <input type="range" min="1" max="8" value="3" step="1" style="width:100%" oninput="document.getElementById('wdv').textContent=this.value+' hours'">
+        <div style="display:flex;justify-content:space-between;margin:10px 0 6px">
+          <span style="font-size:12px;color:#94A3B8">Weekend</span>
+          <span style="font-size:12px;color:#9333EA;font-weight:500" id="wev">5 hours</span>
+        </div>
+        <input type="range" min="1" max="10" value="5" step="1" style="width:100%" oninput="document.getElementById('wev').textContent=this.value+' hours'">
+      </div>
+      <div class="card">
+        <div style="font-size:13px;color:#fff;margin-bottom:10px;font-weight:500">Assign Task</div>
+        <input type="text" placeholder="Task name..." style="width:100%;margin-bottom:8px;background:#0D1B2A;border:1px solid #2a3a4a;color:#fff;border-radius:8px;padding:9px 12px;font-size:12px">
+        <select style="width:100%;margin-bottom:10px;background:#0D1B2A;border:1px solid #2a3a4a;color:#94A3B8;border-radius:8px;padding:9px 12px;font-size:12px">
+          <option>+10 minutes reward</option>
+          <option>+15 minutes reward</option>
+          <option>+20 minutes reward</option>
+        </select>
+        <button class="btn" style="margin:0" onclick="alert('Task added!')">Add Task</button>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;color:#fff;margin-bottom:10px;font-weight:500">Child Overview</div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1e2d3d">
+          <span style="font-size:12px;color:#94A3B8">Focus Score</span><span style="font-size:12px;color:#9333EA">82/100</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1e2d3d">
+          <span style="font-size:12px;color:#94A3B8">Tasks done today</span><span style="font-size:12px;color:#10B981">3 / 5</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0">
+          <span style="font-size:12px;color:#94A3B8">Eye wellness</span><span style="font-size:12px;color:#F59E0B">74/100</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <div class="ni" onclick="go('s-dash')"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></div>
+      <div class="ni" onclick="go('s-journey')"><i class="ti ti-map-2"></i><span>Journey</span></div>
+      <div class="ni on"><i class="ti ti-shield"></i><span>Parent</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const cats=[
+  {icon:'ti-mood-kid',   label:'Primary School Child',       sub:'Age 6-11',  col:'#2D1B69'},
+  {icon:'ti-school',     label:'Higher Secondary Student',   sub:'Age 14-17', col:'#064E3B'},
+  {icon:'ti-user',       label:'Teen',                       sub:'Age 13-17', col:'#1e3a5f'},
+  {icon:'ti-certificate',label:'College Student',            sub:'Age 18-22', col:'#451A03'},
+  {icon:'ti-brain',      label:'Competitive Exam Aspirant',  sub:'NEET/JEE/UPSC', col:'#4a1942'},
+  {icon:'ti-briefcase',  label:'Professional',               sub:'Working adult', col:'#1a3a3a'},
+  {icon:'ti-users',      label:'General User',               sub:'Any age',   col:'#2a2a1a'},
+];
+
+const qs=[
+  {q:'What is your main interest area?', opts:['Science & Technology','Arts & Design','Sports & Fitness','Business & Leadership']},
+  {q:'How do you learn best?',           opts:['Reading & Writing','Watching Videos','Hands-on Practice','Group Discussion']},
+  {q:'What is your current focus level?',opts:['I focus very easily','I focus with some effort','I get distracted often','I struggle to focus']},
+  {q:'What is your main goal right now?',opts:['Crack a competitive exam','Build skills for career','Improve overall wellness','Explore my talents']},
+];
+
+const opps=[
+  {title:'Smart India Hackathon 2025',   type:'Hackathon',     tag:'chip-p', deadline:'Dec 15',match:'92%'},
+  {title:'National Science Olympiad',    type:'Olympiad',      tag:'chip-g', deadline:'Jan 10',match:'88%'},
+  {title:'CBSE Science Exhibition',      type:'Exhibition',    tag:'chip-a', deadline:'Nov 30',match:'85%'},
+  {title:'ISRO Young Scientist Program', type:'Scholarship',   tag:'chip-t', deadline:'Feb 5', match:'79%'},
+  {title:'Google Code-in',               type:'Competition',   tag:'chip-p', deadline:'Jan 20',match:'76%'},
+];
+
+const scores=[
+  {label:'Focus Score',      val:82, col:'#9333EA'},
+  {label:'Discipline Score', val:79, col:'#0EA5E9'},
+  {label:'Skill Score',      val:74, col:'#10B981'},
+  {label:'Health Score',     val:68, col:'#F59E0B'},
+  {label:'Achievement Score',val:77, col:'#EF4444'},
+];
+
+const tasks=[
+  {title:'Read 2 pages of textbook', reward:15, done:false, icon:'ti-book'},
+  {title:'Solve 5 math problems',    reward:20, done:true,  icon:'ti-math'},
+  {title:'30-min focus session',     reward:25, done:false, icon:'ti-brain'},
+];
+
+const journey=[
+  {step:'Assessment',       desc:'Discover your interests and learning style',       done:true,  col:'#10B981'},
+  {step:'Focus Training',   desc:'Build daily focus habits with timed sessions',     done:true,  col:'#10B981'},
+  {step:'Daily Tasks',      desc:'Complete tasks to earn screen time',               done:true,  col:'#10B981'},
+  {step:'Rewards',          desc:'Stars, badges, and unlocked screen time',          done:false, col:'#7C3AED'},
+  {step:'Skill Development',desc:'Track growth across 6 capability areas',           done:false, col:'#2a3a4a'},
+  {step:'Talent Discovery', desc:'AI identifies your unique strengths',              done:false, col:'#2a3a4a'},
+  {step:'Opportunities',    desc:'Hackathons, olympiads, and scholarships for you',  done:false, col:'#2a3a4a'},
+  {step:'Achievement',      desc:'Compete, showcase, and celebrate your journey',    done:false, col:'#2a3a4a'},
+];
+
+let selCat=-1, qIdx=0, qAnswers=[];
+
+function go(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById(id);
+  if(el){el.classList.add('on');el.scrollTop=0;}
+  if(id==='s-onboard') buildCats();
+  if(id==='s-assess'){qIdx=0;qAnswers=[];buildQ();}
+  if(id==='s-dash') buildDash();
+  if(id==='s-journey') buildJourney();
+}
+
+function buildCats(){
+  const d=document.getElementById('cat-list');
+  d.innerHTML=cats.map((c,i)=>`<div class="cat-btn${selCat===i?' sel':''}" onclick="selCat=${i};buildCats()">
+    <div style="background:${c.col};border-radius:8px;padding:8px"><i class="ti ${c.icon}" style="font-size:20px;color:#C084FC"></i></div>
+    <div><div style="font-size:13px;color:#fff;font-weight:500">${c.label}</div><div style="font-size:11px;color:#64748B">${c.sub}</div></div>
+    ${selCat===i?'<i class="ti ti-circle-check" style="font-size:18px;color:#10B981;margin-left:auto"></i>':''}
+  </div>`).join('');
+}
+
+function buildQ(){
+  const b=document.getElementById('assess-body');
+  if(qIdx>=qs.length){
+    b.innerHTML=`<div style="text-align:center;padding:32px 16px">
+      <i class="ti ti-sparkles" style="font-size:48px;color:#9333EA"></i>
+      <div style="font-size:18px;font-weight:500;color:#fff;margin:14px 0 6px">Profile Generated!</div>
+      <div style="font-size:13px;color:#94A3B8;margin-bottom:20px">Your personalized growth plan is ready</div>
+      <div class="card" style="text-align:left">
+        <div style="font-size:12px;color:#94A3B8;margin-bottom:8px">Your Profile</div>
+        <div style="font-size:13px;color:#fff;margin-bottom:4px">Track: Science & Technology</div>
+        <div style="font-size:13px;color:#fff;margin-bottom:4px">Style: Visual Learner</div>
+        <div style="font-size:13px;color:#fff">Goal: Competitive Exam Success</div>
+      </div>
+      <button class="btn" onclick="go('s-dash')">Go to My Dashboard</button>
+    </div>`;
+    return;
+  }
+  const q=qs[qIdx];
+  b.innerHTML=`<div style="padding:0 0 16px">
+    <div style="font-size:11px;color:#64748B;margin-bottom:6px">Question ${qIdx+1} of ${qs.length}</div>
+    <div class="bar-wrap" style="margin-bottom:14px"><div class="bar-fill" style="width:${(qIdx/qs.length)*100}%;background:#7C3AED"></div></div>
+    <div style="font-size:15px;color:#fff;font-weight:500;margin-bottom:16px">${q.q}</div>
+    ${q.opts.map((o,i)=>`<div class="q-opt" onclick="answerQ(${i})">${o}</div>`).join('')}
+  </div>`;
+}
+
+function answerQ(i){
+  qAnswers.push(i);qIdx++;buildQ();
+}
+
+function buildDash(){
+  const tl=document.getElementById('task-list-dash');
+  if(tl) tl.innerHTML=tasks.map((t,i)=>`<div class="card" style="padding:11px;cursor:pointer" onclick="go('s-celebrate')">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="background:${t.done?'#064E3B':'#2D1B69'};border-radius:8px;padding:7px"><i class="ti ${t.icon}" style="font-size:16px;color:${t.done?'#10B981':'#9333EA'}"></i></div>
+      <div style="flex:1"><div style="font-size:13px;color:#fff">${t.title}</div><div style="font-size:11px;color:#64748B">+${t.reward} mins unlocked</div></div>
+      <span class="chip ${t.done?'chip-g':'chip-a'}">${t.done?'Done':'Pending'}</span>
+    </div>
+  </div>`).join('');
+
+  const sl=document.getElementById('scores-list');
+  if(sl) sl.innerHTML=scores.map(s=>`<div style="margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+      <span style="font-size:12px;color:#94A3B8">${s.label}</span>
+      <span style="font-size:12px;color:#fff;font-weight:500">${s.val}/100</span>
+    </div>
+    <div class="bar-wrap"><div class="bar-fill" style="width:${s.val}%;background:${s.col}"></div></div>
+  </div>`).join('');
+
+  const ol=document.getElementById('opp-list');
+  if(ol) ol.innerHTML=opps.map(o=>`<div class="opp-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px">
+      <div style="font-size:13px;color:#fff;font-weight:500;flex:1;margin-right:8px">${o.title}</div>
+      <span style="font-size:11px;color:#10B981;font-weight:500">${o.match}</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <span class="chip ${o.tag}" style="font-size:10px">${o.type}</span>
+      <span style="font-size:10px;color:#64748B">Deadline: ${o.deadline}</span>
+    </div>
+  </div>`).join('');
+}
+
+function buildJourney(){
+  const d=document.getElementById('journey-steps');
+  if(!d) return;
+  d.innerHTML=journey.map((j,i)=>`<div class="step-row">
+    <div>
+      <div class="step-dot" style="background:${j.done?j.col:'#1B2A3D'};border:2px solid ${j.col}">
+        ${j.done?'<i class="ti ti-check" style="font-size:12px;color:#fff"></i>':'<span style="font-size:11px;color:#64748B">${i+1}</span>'}
+      </div>
+      ${i<journey.length-1?`<div style="width:2px;height:32px;background:${j.done?j.col:'#2a3a4a'};margin:3px auto"></div>`:''}
+    </div>
+    <div style="flex:1;padding-bottom:${i<journey.length-1?'0':'0'}px">
+      <div style="font-size:13px;font-weight:500;color:${j.done?'#fff':'#64748B'}">${j.step}</div>
+      <div style="font-size:11px;color:${j.done?'#94A3B8':'#3a4a5a'};margin-top:2px">${j.desc}</div>
+    </div>
+    ${j.done?'<span class="chip chip-g" style="margin-top:2px;font-size:10px">Done</span>':''}
+  </div>`).join('');
+
+  d.innerHTML=d.innerHTML.replace(/\${i\+1}/g,'?');
+  journey.forEach((_,i)=>{
+    const dots=d.querySelectorAll('.step-dot');
+    if(dots[i]) dots[i].innerHTML=dots[i].innerHTML.replace('?',i+1);
+  });
+}
+
+function showTab(t){
+  ['overview','radar','opps','eye'].forEach(id=>{
+    const el=document.getElementById('tab-'+id);
+    if(el) el.style.display=id===t?'block':'none';
+  });
+  document.querySelectorAll('#dash-tabs .so').forEach((el,i)=>{
+    el.classList.toggle('on',['overview','radar','opps','eye'][i]===t);
+  });
+}
+
+let eyeInterval=null;
+function startEyeTimer(){
+  let c=20;
+  const cd=document.getElementById('eye-countdown');
+  const btn=document.getElementById('eye-timer-btn');
+  cd.style.display='block';
+  btn.style.display='none';
+  eyeInterval=setInterval(()=>{
+    c--;cd.textContent=c;
+    if(c<=0){clearInterval(eyeInterval);cd.textContent='Done! Great job!';setTimeout(()=>{cd.style.display='none';btn.style.display='block';},1500);}
+  },1000);
+}
+
+buildCats();
+buildDash();
+</script>
